@@ -1415,7 +1415,7 @@ class PerspectivePrismClient {
         if (!(error instanceof Error)) {
           message = JSON.stringify(error);
         }
-      } catch (e) {
+      } catch (_e) {
         message = "[Circular or Unserializable Object]";
       }
     }
@@ -1541,8 +1541,7 @@ class PerspectivePrismClient {
           }
         } else if (state.status === "retrying") {
           // Check if alarm exists
-          const nextAttempt = state.attemptCount + 1; // Assuming stored attempt is the last failed one
-          // Actually, in executeAnalysisRequest we store attemptCount: attempt + 1 BEFORE scheduling alarm.
+          // In executeAnalysisRequest we store attemptCount: attempt + 1 BEFORE scheduling alarm.
           // So state.attemptCount IS the attempt we are waiting for.
           const alarmName = `retry::${state.videoId}::${state.attemptCount}`;
           const alarm = await chrome.alarms.get(alarmName);

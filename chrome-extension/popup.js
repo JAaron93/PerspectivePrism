@@ -438,7 +438,7 @@ async function init() {
   await checkCurrentStatus();
 
   // Listen for messages from background (for real-time updates)
-  chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
+  chrome.runtime.onMessage.addListener((message, _sender, _sendResponse) => {
     if (message.type === "ANALYSIS_STATE_CHANGED") {
       // Update status immediately when state changes
       if (currentVideoId && message.videoId === currentVideoId) {

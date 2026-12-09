@@ -552,7 +552,7 @@ async function setAnalysisState(videoId, state) {
       videoId: videoId,
       state: state,
     });
-  } catch (error) {
+  } catch (_error) {
     // Ignore errors if no listeners (e.g. popup closed)
     // This is expected and not a persistence failure
   }
@@ -645,7 +645,7 @@ async function handleClearCache() {
       await chrome.runtime.sendMessage({
         type: "CACHE_UPDATED",
       });
-    } catch (e) {
+    } catch (_e) {
       // ignore
     }
 
