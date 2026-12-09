@@ -55,7 +55,7 @@ function openOptionsPage() {
  */
 function openPrivacyPolicy() {
   try {
-    chrome.tabs.create({ url: 'privacy.html' }, (tab) => {
+    chrome.tabs.create({ url: 'privacy.html' }, (_tab) => {
       if (chrome.runtime.lastError) {
         console.error('Failed to open privacy policy:', chrome.runtime.lastError);
       }
@@ -82,39 +82,6 @@ async function logWelcomePageView() {
     console.log(`[Welcome] Page view #${views}`);
   } catch (error) {
     console.error('Failed to log welcome page view:', error);
-  }
-}
-
-/**
- * Check if user has completed setup
- * This can be used to show different messaging for returning users
- */
-async function checkSetupStatus() {
-  try {
-    const localResult = await chrome.storage.local.get('config');
-    let config = localResult ? localResult.config : null;
-
-    if (!config && chrome.storage && chrome.storage.sync) {
-      const syncResult = await chrome.storage.sync.get('config');
-      config = syncResult ? syncResult.config : null;
-    }
-    
-    if (config && config.backendUrl) {
-      // User has configured backend URL
-      return {
-        configured: true,
-        backendUrl: config.backendUrl
-      };
-    }
-    
-    return {
-      configured: false
-    };
-  } catch (error) {
-    console.error('Failed to check setup status:', error);
-    return {
-      configured: false
-    };
   }
 }
 

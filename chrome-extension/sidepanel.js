@@ -91,13 +91,11 @@ const disclaimerCategoryBadge = document.getElementById("disclaimer-category-bad
 const disclaimerMessage = document.getElementById("disclaimer-message");
 const forceAnalyzeBtn = document.getElementById("pp-force-analyze-btn");
 
-const loadingTitle = document.getElementById("loading-title");
 const loadingSubmessage = document.getElementById("loading-submessage");
 const progressBarFill = document.getElementById("progress-bar-fill");
 const cancelBtn = document.getElementById("pp-cancel-btn");
 const skeletonContainer = document.getElementById("skeleton-container");
 
-const errorTitle = document.getElementById("error-title");
 const errorMessage = document.getElementById("error-message");
 const retryBtn = document.getElementById("pp-retry-btn");
 
@@ -1103,7 +1101,7 @@ function handleProgressiveStreamChunk(payload) {
 }
 
 // Listen to message broadcasts from background
-chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
+chrome.runtime.onMessage.addListener((message, _sender, _sendResponse) => {
   if (message.type === "ANALYSIS_STATE_CHANGED") {
     if (message.videoId === currentVideoId) {
       handleAnalysisState(message.state);
@@ -1300,7 +1298,7 @@ if (quotaChangeBtn) {
 
 // Monitor tab updates/activation to track YouTube video URL changes
 if (chrome.tabs && chrome.tabs.onUpdated) {
-  chrome.tabs.onUpdated.addListener((tabId, changeInfo, tab) => {
+  chrome.tabs.onUpdated.addListener((tabId, changeInfo, _tab) => {
     if (changeInfo.url) {
       checkCurrentTabState();
     }

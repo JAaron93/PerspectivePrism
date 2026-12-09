@@ -115,7 +115,7 @@ function isElementVisible(el) {
     try {
       const style = window.getComputedStyle(current);
       if (style.display === "none" || style.visibility === "hidden") return false;
-    } catch (e) {
+    } catch (_e) {
       // Ignored
     }
     current = current.parentElement;
@@ -450,14 +450,10 @@ function setButtonState(state) {
 
 // --- Cleanup & Helpers ---
 
-function removePanel() {
-  // Legacy overlay excised - no-op for backward compatibility
-}
-
 let observer = null;
 let debounceTimer = null;
 
-function handleMutations(mutations) {
+function handleMutations(_mutations) {
   if (debounceTimer) clearTimeout(debounceTimer);
 
   debounceTimer = setTimeout(() => {
@@ -655,7 +651,7 @@ function performNavigation() {
   }
 }
 
-chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
+chrome.runtime.onMessage.addListener((message, _sender, _sendResponse) => {
   if (message.type === 'ANALYSIS_PROGRESS') {
     const { videoId, payload } = message;
     if (videoId !== currentVideoId) return;
@@ -664,7 +660,7 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
   return false;
 });
 
-chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
+chrome.runtime.onMessage.addListener((message, _sender, _sendResponse) => {
   if (message.type === 'ANALYSIS_STATE_CHANGED') {
     const { videoId, state } = message;
     if (videoId !== currentVideoId) return;
@@ -684,7 +680,7 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
   }
 });
 
-chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
+chrome.runtime.onMessage.addListener((message, _sender, _sendResponse) => {
   if (message.type === 'SEEK_TO') {
     const video = document.querySelector("#movie_player-video") || document.querySelector("video");
     if (video) {
@@ -767,7 +763,7 @@ async function checkInitialState() {
       } else if (response && !response.success) {
          logger.warn("Initial state check failed:", response.error);
       }
-    } catch (e) {
+    } catch (_e) {
       // Ignore errors (e.g. extension context invalid)
     }
   }
