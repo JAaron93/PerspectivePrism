@@ -10,10 +10,6 @@ import secrets
 import unicodedata
 from typing import Optional, Any, Dict, Iterable, List
 
-# Constants for delimited sections
-USER_DATA_START = "===USER DATA START==="
-USER_DATA_END = "===USER DATA END==="
-
 # Maximum lengths for different input types
 MAX_CLAIM_LENGTH = 5000
 MAX_EVIDENCE_LENGTH = 10000

@@ -15,7 +15,7 @@ from app.evals.security.eval_sanitizer import (
     strip_instruction_delimiters,
 )
 from app.evals.telemetry.tracer import record_eval_span
-from app.utils.input_sanitizer import sanitize_context, sanitize_input
+from app.utils.input_sanitizer import sanitize_input
 from app.utils.llm_utils import build_agent_generation_config, get_genai_client
 
 logger = logging.getLogger(__name__)

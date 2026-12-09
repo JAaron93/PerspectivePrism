@@ -427,5 +427,3 @@ class PreClassifierService:
             )
 
 
-ContentClassifierService = PreClassifierService
-
