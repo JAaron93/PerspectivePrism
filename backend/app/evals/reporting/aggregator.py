@@ -12,7 +12,6 @@ JSON rollup reports to artifacts/eval_results/summary_<timestamp>.{md,json}.
 import json
 import logging
 import math
-import os
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Dict, List, Optional
