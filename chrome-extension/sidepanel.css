@@ -167,6 +167,17 @@ body {
   .spinner { animation-duration: 4s; }
 }
 
+@media (forced-colors: active) {
+  .spinner {
+    forced-color-adjust: none;
+    background: none;
+    -webkit-mask: none;
+    mask: none;
+    border: 3px solid Canvas;
+    border-top-color: Highlight;
+  }
+}
+
 .state-title {
   font-size: 16px;
   font-weight: 600;

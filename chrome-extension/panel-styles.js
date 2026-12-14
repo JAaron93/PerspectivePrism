@@ -11,6 +11,8 @@
  */
 
 var PANEL_STYLES = `
+:host { --in-oklch: ; }
+
 @supports (background: conic-gradient(from 0deg in oklch, red, blue)) {
     :host { --in-oklch: in oklch; }
 }
@@ -840,6 +842,18 @@ var PANEL_STYLES = `
     background:
         conic-gradient(from 0deg var(--in-oklch), transparent 0deg, var(--spinner-gold) 8deg, var(--spinner-navy) 132deg, transparent 140deg),
         #3f3f3f;
+}
+
+@media (forced-colors: active) {
+    .spinner,
+    :host(.dark-mode) .spinner {
+        forced-color-adjust: none;
+        background: none;
+        -webkit-mask: none;
+        mask: none;
+        border: 4px solid Canvas;
+        border-top-color: Highlight;
+    }
 }
 
 :host(.dark-mode) .message {
