@@ -11,12 +11,18 @@
  */
 
 var PANEL_STYLES = `
+@supports (background: conic-gradient(from 0deg in oklch, red, blue)) {
+    :host { --in-oklch: in oklch; }
+}
+
 /* ============================================
    Host Container - Fixed Position Panel
    ============================================ */
 
 :host {
     all: initial; /* Reset inherited styles */
+    --spinner-navy: #152a41;
+    --spinner-gold: #d4a13f;
     position: fixed;
     top: 60px;
     right: 20px;
@@ -484,9 +490,12 @@ var PANEL_STYLES = `
 .spinner {
     width: 48px;
     height: 48px;
-    border: 4px solid #e5e5e5;
-    border-top-color: #065fd4;
     border-radius: 50%;
+    background:
+        conic-gradient(from 0deg var(--in-oklch), transparent 0deg, var(--spinner-gold) 8deg, var(--spinner-navy) 132deg, transparent 140deg),
+        #e5e5e5;
+    -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 4px), #000 0);
+    mask: radial-gradient(farthest-side, transparent calc(100% - 4px), #000 0);
     animation: spin 1s linear infinite;
     margin-bottom: 20px;
 }
@@ -828,8 +837,9 @@ var PANEL_STYLES = `
 
 /* Dark Mode - Loading State */
 :host(.dark-mode) .spinner {
-    border-color: #3f3f3f;
-    border-top-color: #aecbfa;
+    background:
+        conic-gradient(from 0deg var(--in-oklch), transparent 0deg, var(--spinner-gold) 8deg, var(--spinner-navy) 132deg, transparent 140deg),
+        #3f3f3f;
 }
 
 :host(.dark-mode) .message {
@@ -1006,12 +1016,7 @@ var PANEL_STYLES = `
     
     .spinner {
         animation: none !important;
-        border-top-color: #065fd4;
         opacity: 0.7;
-    }
-    
-    :host(.dark-mode) .spinner {
-        border-top-color: #aecbfa;
     }
 }
 
